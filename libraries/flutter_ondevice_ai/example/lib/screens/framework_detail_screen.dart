@@ -12,7 +12,8 @@ class FrameworkDetailScreen extends StatelessWidget {
   final String id;
   final String name;
 
-  const FrameworkDetailScreen({super.key, required this.id, required this.name});
+  const FrameworkDetailScreen(
+      {super.key, required this.id, required this.name});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +33,9 @@ class FrameworkDetailScreen extends StatelessWidget {
       'guardrail' => const GuardrailDemo(),
       'session' => const SessionDemo(),
       'agent' => const AgentDemo(),
-      _ => const Center(child: Text('Unknown Demo', style: TextStyle(fontSize: 17, color: Color(0xFF666666)))),
+      _ => const Center(
+          child: Text('Unknown Demo',
+              style: TextStyle(fontSize: 17, color: Color(0xFF666666)))),
     };
   }
 }

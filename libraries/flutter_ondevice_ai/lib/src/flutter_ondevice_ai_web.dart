@@ -71,7 +71,8 @@ Future<bool> _checkAvailabilityBool(String apiName) async {
     // 3-second timeout matching Expo implementation
     final status = await Future.any([
       promise.toDart.then((v) => v.toDart),
-      Future.delayed(const Duration(seconds: 3), () => throw TimeoutException('timeout')),
+      Future.delayed(
+          const Duration(seconds: 3), () => throw TimeoutException('timeout')),
     ]);
 
     return status == 'available' ||
@@ -100,7 +101,8 @@ Future<bool> _checkLanguageModelAvailability() async {
 
       final status = await Future.any([
         promise.toDart.then((v) => v.toDart),
-        Future.delayed(const Duration(seconds: 3), () => throw TimeoutException('timeout')),
+        Future.delayed(const Duration(seconds: 3),
+            () => throw TimeoutException('timeout')),
       ]);
 
       hasLanguageModel = status == 'readily' ||
@@ -248,8 +250,7 @@ List<Map<String, dynamic>> _walkEntities(dynamic obj, [String? parentKey]) {
   if (obj is List) {
     for (final item in obj) {
       if (item is String) {
-        final normalized =
-            _typeNormalize[(parentKey ?? '').toLowerCase()] ??
+        final normalized = _typeNormalize[(parentKey ?? '').toLowerCase()] ??
             parentKey ??
             'unknown';
         entities.add({
@@ -266,8 +267,7 @@ List<Map<String, dynamic>> _walkEntities(dynamic obj, [String? parentKey]) {
       entities.addAll(_walkEntities(entry.value, entry.key.toString()));
     }
   } else if (obj != null) {
-    final normalized =
-        _typeNormalize[(parentKey ?? '').toLowerCase()] ??
+    final normalized = _typeNormalize[(parentKey ?? '').toLowerCase()] ??
         parentKey ??
         'unknown';
     entities.add({
@@ -420,23 +420,20 @@ class FlutterOndeviceAiWebPlugin {
       _cachedSummarizerKey = optionsKey;
     }
 
-    final raw =
-        (await _cachedSummarizer!.summarize(text.toJS).toDart).toDart;
+    final raw = (await _cachedSummarizer!.summarize(text.toJS).toDart).toDart;
 
     final outputType = options?['outputType'] as String?;
-    final bulletCount =
-        outputType == 'ONE_BULLET'
-            ? 1
-            : outputType == 'TWO_BULLETS'
+    final bulletCount = outputType == 'ONE_BULLET'
+        ? 1
+        : outputType == 'TWO_BULLETS'
             ? 2
             : 3;
 
-    final bullets =
-        raw
-            .split('\n')
-            .map((l) => l.trim())
-            .where((l) => l.startsWith('*') || l.startsWith('-'))
-            .toList();
+    final bullets = raw
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.startsWith('*') || l.startsWith('-'))
+        .toList();
     final summary =
         bullets.isNotEmpty ? bullets.take(bulletCount).join('\n') : raw;
 
@@ -451,8 +448,7 @@ class FlutterOndeviceAiWebPlugin {
     final text = args['text'] as String;
     final options = args['options'] as Map?;
 
-    final categories =
-        (options?['categories'] as List?)?.cast<String>() ??
+    final categories = (options?['categories'] as List?)?.cast<String>() ??
         ['positive', 'negative', 'neutral'];
 
     final session = await _createLanguageModel();
@@ -551,13 +547,12 @@ class FlutterOndeviceAiWebPlugin {
 
     // Try real streaming with promptStreaming
     try {
-      final streamObj =
-          _cachedLanguageModel!.promptStreaming(message.toJS);
+      final streamObj = _cachedLanguageModel!.promptStreaming(message.toJS);
 
       // Access Symbol.asyncIterator via JS interop
-      final symbolAsyncIterator = globalContext
-          .getProperty('Symbol'.toJS);
-      if (symbolAsyncIterator != null && !symbolAsyncIterator.isUndefinedOrNull) {
+      final symbolAsyncIterator = globalContext.getProperty('Symbol'.toJS);
+      if (symbolAsyncIterator != null &&
+          !symbolAsyncIterator.isUndefinedOrNull) {
         final asyncIteratorSymbol =
             (symbolAsyncIterator as JSObject).getProperty('asyncIterator'.toJS);
         if (asyncIteratorSymbol != null &&
@@ -565,10 +560,8 @@ class FlutterOndeviceAiWebPlugin {
           final iteratorFn =
               streamObj.getProperty(asyncIteratorSymbol) as JSFunction?;
           if (iteratorFn != null) {
-            final iterator =
-                iteratorFn.callAsFunction(streamObj) as JSObject;
-            final nextFn =
-                iterator.getProperty('next'.toJS) as JSFunction;
+            final iterator = iteratorFn.callAsFunction(streamObj) as JSObject;
+            final nextFn = iterator.getProperty('next'.toJS) as JSFunction;
 
             var accumulated = '';
 
@@ -645,8 +638,7 @@ class FlutterOndeviceAiWebPlugin {
     final text = args['text'] as String;
     final options = args['options'] as Map?;
     final sourceLanguage = (options?['sourceLanguage'] as String?) ?? 'en';
-    final targetLanguage =
-        (options?['targetLanguage'] as String?) ?? 'en';
+    final targetLanguage = (options?['targetLanguage'] as String?) ?? 'en';
 
     final key = '$sourceLanguage-$targetLanguage';
     if (!_cachedTranslators.containsKey(key)) {
@@ -715,21 +707,18 @@ class FlutterOndeviceAiWebPlugin {
         final session = await _createLanguageModel();
         final prompt =
             'You are a proofreader. Fix ONLY spelling, grammar, and punctuation errors. Do NOT change meaning, tense, or style. Return JSON with this exact format:\n{"correctedText":"the full corrected text","corrections":[{"original":"misspeled","corrected":"misspelled","type":"spelling"}]}\n\nType must be one of: "spelling", "grammar", "punctuation".\nIf there are no errors, return: {"correctedText":"<original text unchanged>","corrections":[]}\nRespond with valid JSON only, no markdown, no explanation.\n\nText to proofread:\n$text';
-        final response =
-            (await session.prompt(prompt.toJS).toDart).toDart;
+        final response = (await session.prompt(prompt.toJS).toDart).toDart;
         session.destroy();
 
         try {
           // Parse JSON response (matching Expo's JSON parsing)
           final jsonStr = response
-              .replaceFirst(
-                  RegExp(r'^```(?:json)?\s*\n?', multiLine: true), '')
+              .replaceFirst(RegExp(r'^```(?:json)?\s*\n?', multiLine: true), '')
               .replaceFirst(RegExp(r'\n?```\s*$', multiLine: true), '')
               .trim();
           final parsed = jsonDecode(jsonStr) as Map<String, dynamic>;
 
-          final correctedText =
-              (parsed['correctedText'] as String?) ?? text;
+          final correctedText = (parsed['correctedText'] as String?) ?? text;
           final rawCorrections = parsed['corrections'];
           final corrections = <Map<String, dynamic>>[];
 
@@ -762,14 +751,13 @@ class FlutterOndeviceAiWebPlugin {
     // Fallback to Writer API with word-diff (matching Expo)
     if (_getGlobalApi('Writer') != null) {
       _cachedWriter ??= await _createWriter();
-      final correctedText =
-          (await _cachedWriter!
-                  .write(
-                    'Proofread and correct this text. Fix ONLY spelling, grammar, and punctuation. Do NOT change meaning, tense, or word choice. Return only the corrected text:\n\n$text'
-                        .toJS,
-                  )
-                  .toDart)
-              .toDart;
+      final correctedText = (await _cachedWriter!
+              .write(
+                'Proofread and correct this text. Fix ONLY spelling, grammar, and punctuation. Do NOT change meaning, tense, or word choice. Return only the corrected text:\n\n$text'
+                    .toJS,
+              )
+              .toDart)
+          .toDart;
 
       // Word-diff to find corrections (matching Expo)
       final corrections = <Map<String, dynamic>>[];

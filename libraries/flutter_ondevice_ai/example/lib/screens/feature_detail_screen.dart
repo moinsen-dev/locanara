@@ -34,18 +34,22 @@ class FeatureDetailScreen extends StatelessWidget {
       'rewrite' => const RewriteDemo(),
       'proofread' => const ProofreadDemo(),
       'describeImage' => const ComingSoonDemo(
-        icon: Icons.image,
-        title: 'Describe Image',
-        subtitle: 'Generate descriptions for images using on-device AI',
-        description: 'This feature will allow you to select an image and generate descriptive text using Apple Intelligence or Gemini Nano, depending on your device.',
-      ),
+          icon: Icons.image,
+          title: 'Describe Image',
+          subtitle: 'Generate descriptions for images using on-device AI',
+          description:
+              'This feature will allow you to select an image and generate descriptive text using Apple Intelligence or Gemini Nano, depending on your device.',
+        ),
       'generateImage' => const ComingSoonDemo(
-        icon: Icons.auto_fix_high,
-        title: 'Generate Image',
-        subtitle: 'Generate images from text prompts using on-device AI',
-        description: 'This feature will allow you to generate images from text descriptions using Apple Intelligence or Gemini Nano, depending on your device.',
-      ),
-      _ => const Center(child: Text('Unknown Feature', style: TextStyle(fontSize: 17, color: Color(0xFF666666)))),
+          icon: Icons.auto_fix_high,
+          title: 'Generate Image',
+          subtitle: 'Generate images from text prompts using on-device AI',
+          description:
+              'This feature will allow you to generate images from text descriptions using Apple Intelligence or Gemini Nano, depending on your device.',
+        ),
+      _ => const Center(
+          child: Text('Unknown Feature',
+              style: TextStyle(fontSize: 17, color: Color(0xFF666666)))),
     };
   }
 }

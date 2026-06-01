@@ -78,8 +78,11 @@ class ModelState {
       currentEngine: currentEngine ?? this.currentEngine,
       availableModels: availableModels ?? this.availableModels,
       downloadedModelIds: downloadedModelIds ?? this.downloadedModelIds,
-      loadedModelId: clearLoadedModelId ? null : (loadedModelId ?? this.loadedModelId),
-      downloadProgress: clearDownloadProgress ? null : (downloadProgress ?? this.downloadProgress),
+      loadedModelId:
+          clearLoadedModelId ? null : (loadedModelId ?? this.loadedModelId),
+      downloadProgress: clearDownloadProgress
+          ? null
+          : (downloadProgress ?? this.downloadProgress),
       isDownloading: isDownloading ?? this.isDownloading,
     );
   }
@@ -88,15 +91,60 @@ class ModelState {
 enum SDKState { notInitialized, initializing, initialized, error }
 
 const _featureDefinitions = [
-  (id: 'summarize', name: 'Summarize', description: 'Condense long text into concise summaries', icon: IconName.description),
-  (id: 'classify', name: 'Classify', description: 'Categorize content into predefined labels', icon: IconName.label),
-  (id: 'extract', name: 'Extract', description: 'Extract entities and key information from text', icon: IconName.documentScanner),
-  (id: 'chat', name: 'Chat', description: 'Have conversational interactions with AI', icon: IconName.chatBubble),
-  (id: 'translate', name: 'Translate', description: 'Translate text between languages', icon: IconName.language),
-  (id: 'rewrite', name: 'Rewrite', description: 'Rewrite text in different styles or tones', icon: IconName.edit),
-  (id: 'proofread', name: 'Proofread', description: 'Check and correct grammar and spelling', icon: IconName.checkCircle),
-  (id: 'describeImage', name: 'Describe Image', description: 'Generate descriptions for images', icon: IconName.image),
-  (id: 'generateImage', name: 'Generate Image', description: 'Generate images from text prompts', icon: IconName.autoFixHigh),
+  (
+    id: 'summarize',
+    name: 'Summarize',
+    description: 'Condense long text into concise summaries',
+    icon: IconName.description
+  ),
+  (
+    id: 'classify',
+    name: 'Classify',
+    description: 'Categorize content into predefined labels',
+    icon: IconName.label
+  ),
+  (
+    id: 'extract',
+    name: 'Extract',
+    description: 'Extract entities and key information from text',
+    icon: IconName.documentScanner
+  ),
+  (
+    id: 'chat',
+    name: 'Chat',
+    description: 'Have conversational interactions with AI',
+    icon: IconName.chatBubble
+  ),
+  (
+    id: 'translate',
+    name: 'Translate',
+    description: 'Translate text between languages',
+    icon: IconName.language
+  ),
+  (
+    id: 'rewrite',
+    name: 'Rewrite',
+    description: 'Rewrite text in different styles or tones',
+    icon: IconName.edit
+  ),
+  (
+    id: 'proofread',
+    name: 'Proofread',
+    description: 'Check and correct grammar and spelling',
+    icon: IconName.checkCircle
+  ),
+  (
+    id: 'describeImage',
+    name: 'Describe Image',
+    description: 'Generate descriptions for images',
+    icon: IconName.image
+  ),
+  (
+    id: 'generateImage',
+    name: 'Generate Image',
+    description: 'Generate images from text prompts',
+    icon: IconName.autoFixHigh
+  ),
 ];
 
 const _comingSoonFeatures = {'describeImage', 'generateImage'};
@@ -125,7 +173,8 @@ class AppState extends ChangeNotifier {
   ModelState get modelState => _modelState;
 
   Future<void> initializeSDK() async {
-    if (_sdkState == SDKState.initializing || _sdkState == SDKState.initialized) {
+    if (_sdkState == SDKState.initializing ||
+        _sdkState == SDKState.initialized) {
       return;
     }
 
@@ -135,13 +184,15 @@ class AppState extends ChangeNotifier {
 
     try {
       await _ai.initialize().timeout(
-        const Duration(seconds: 35),
-        onTimeout: () => throw TimeoutException('SDK initialization timed out'),
-      );
+            const Duration(seconds: 35),
+            onTimeout: () =>
+                throw TimeoutException('SDK initialization timed out'),
+          );
       final cap = await _ai.getDeviceCapability().timeout(
-        const Duration(seconds: 15),
-        onTimeout: () => throw TimeoutException('Device capability check timed out'),
-      );
+            const Duration(seconds: 15),
+            onTimeout: () =>
+                throw TimeoutException('Device capability check timed out'),
+          );
       _capability = cap;
       _isModelReady = cap.isModelReady;
 
@@ -218,7 +269,8 @@ class AppState extends ChangeNotifier {
         currentEngine: results[3] as InferenceEngine,
         clearLoadedModelId: results[2] == null,
       );
-      debugPrint('[AppState] refreshModels() done — engine=${_modelState.currentEngine}, loaded=${_modelState.loadedModelId}, downloaded=${_modelState.downloadedModelIds}');
+      debugPrint(
+          '[AppState] refreshModels() done — engine=${_modelState.currentEngine}, loaded=${_modelState.loadedModelId}, downloaded=${_modelState.downloadedModelIds}');
       notifyListeners();
     } catch (e, st) {
       debugPrint('[AppState] refreshModels() ERROR: $e\n$st');
@@ -227,11 +279,13 @@ class AppState extends ChangeNotifier {
 
   Future<void> downloadModelById(String modelId) async {
     debugPrint('[AppState] downloadModel($modelId) starting...');
-    _modelState = _modelState.copyWith(isDownloading: true, clearDownloadProgress: true);
+    _modelState =
+        _modelState.copyWith(isDownloading: true, clearDownloadProgress: true);
     notifyListeners();
     try {
       await _ai.downloadModel(modelId, onProgress: (progress) {
-        debugPrint('[AppState] downloadModel($modelId) progress: ${(progress.progress * 100).round()}%');
+        debugPrint(
+            '[AppState] downloadModel($modelId) progress: ${(progress.progress * 100).round()}%');
         _modelState = _modelState.copyWith(downloadProgress: progress);
         notifyListeners();
       });
@@ -241,7 +295,8 @@ class AppState extends ChangeNotifier {
       debugPrint('[AppState] downloadModel($modelId) ERROR: $e\n$st');
       rethrow;
     } finally {
-      _modelState = _modelState.copyWith(isDownloading: false, clearDownloadProgress: true);
+      _modelState = _modelState.copyWith(
+          isDownloading: false, clearDownloadProgress: true);
       notifyListeners();
     }
   }

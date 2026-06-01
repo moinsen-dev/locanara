@@ -35,7 +35,10 @@ class _CodePatternCardState extends State<CodePatternCard> {
                   Expanded(
                     child: Text(
                       widget.title,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF8E8E93)),
+                      style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF8E8E93)),
                     ),
                   ),
                   Icon(

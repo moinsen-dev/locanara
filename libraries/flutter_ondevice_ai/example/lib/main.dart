@@ -39,9 +39,15 @@ class MyApp extends StatelessWidget {
             indicatorColor: const Color(0xFF007AFF).withValues(alpha: 0.12),
             labelTextStyle: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF007AFF));
+                return const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF007AFF));
               }
-              return const TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Color(0xFF8E8E93));
+              return const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF8E8E93));
             }),
           ),
         ),
@@ -50,13 +56,15 @@ class MyApp extends StatelessWidget {
           if (settings.name == '/feature-detail') {
             final args = settings.arguments as Map<String, String>;
             return MaterialPageRoute(
-              builder: (_) => FeatureDetailScreen(id: args['id']!, name: args['name']!),
+              builder: (_) =>
+                  FeatureDetailScreen(id: args['id']!, name: args['name']!),
             );
           }
           if (settings.name == '/framework-detail') {
             final args = settings.arguments as Map<String, String>;
             return MaterialPageRoute(
-              builder: (_) => FrameworkDetailScreen(id: args['id']!, name: args['name']!),
+              builder: (_) =>
+                  FrameworkDetailScreen(id: args['id']!, name: args['name']!),
             );
           }
           return null;

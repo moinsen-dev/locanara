@@ -39,9 +39,14 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
 
   Future<void> _run() async {
     if (_loading || _controller.text.isEmpty) return;
-    setState(() { _loading = true; _result = null; _debugLog = null; });
+    setState(() {
+      _loading = true;
+      _result = null;
+      _debugLog = null;
+    });
     final sw = Stopwatch()..start();
-    final options = SummarizeOptions(outputType: _outputEnum, inputType: _inputEnum);
+    final options =
+        SummarizeOptions(outputType: _outputEnum, inputType: _inputEnum);
     try {
       final inputText = _controller.text;
       final result = await _ai.summarize(inputText, options: options);
@@ -51,8 +56,17 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
         _result = result;
         _debugLog = DebugLog(
           api: 'summarize',
-          request: {'text': inputText.length > 100 ? inputText.substring(0, 100) : inputText, 'options': {'outputType': _outputType, 'inputType': _inputType}},
-          response: {'summary': result.summary, 'originalLength': result.originalLength, 'summaryLength': result.summaryLength},
+          request: {
+            'text': inputText.length > 100
+                ? inputText.substring(0, 100)
+                : inputText,
+            'options': {'outputType': _outputType, 'inputType': _inputType}
+          },
+          response: {
+            'summary': result.summary,
+            'originalLength': result.originalLength,
+            'summaryLength': result.summaryLength
+          },
           timing: sw.elapsedMilliseconds,
         );
         _loading = false;
@@ -60,26 +74,45 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
     } catch (e) {
       sw.stop();
       if (!mounted) return;
-      setState(() { _loading = false; });
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      setState(() {
+        _loading = false;
+      });
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
     }
   }
 
   @override
-  void dispose() { _controller.dispose(); super.dispose(); }
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text('INPUT TYPE', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF666666))),
+        const Text('INPUT TYPE',
+            style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF666666))),
         const SizedBox(height: 8),
-        _segmented(['article', 'conversation'], ['Article', 'Conversation'], _inputType, (v) => setState(() => _inputType = v)),
+        _segmented(['article', 'conversation'], ['Article', 'Conversation'],
+            _inputType, (v) => setState(() => _inputType = v)),
         const SizedBox(height: 16),
-        const Text('OUTPUT TYPE', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF666666))),
+        const Text('OUTPUT TYPE',
+            style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF666666))),
         const SizedBox(height: 8),
-        _segmented(['oneBullet', 'twoBullets', 'threeBullets'], ['1 Bullet', '2 Bullets', '3 Bullets'], _outputType, (v) => setState(() => _outputType = v)),
+        _segmented(
+            ['oneBullet', 'twoBullets', 'threeBullets'],
+            ['1 Bullet', '2 Bullets', '3 Bullets'],
+            _outputType,
+            (v) => setState(() => _outputType = v)),
         const SizedBox(height: 16),
         TextField(
           controller: _controller,
@@ -88,7 +121,9 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
             hintText: 'Enter text to summarize...',
             filled: true,
             fillColor: Colors.white,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide.none),
           ),
         ),
         const SizedBox(height: 12),
@@ -97,17 +132,23 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+            decoration: BoxDecoration(
+                color: Colors.white, borderRadius: BorderRadius.circular(10)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(children: [
-                  StatBadge(label: 'Original', value: '${_result!.originalLength} chars'),
+                  StatBadge(
+                      label: 'Original',
+                      value: '${_result!.originalLength} chars'),
                   const SizedBox(width: 8),
-                  StatBadge(label: 'Summary', value: '${_result!.summaryLength} chars'),
+                  StatBadge(
+                      label: 'Summary',
+                      value: '${_result!.summaryLength} chars'),
                 ]),
                 const SizedBox(height: 12),
-                SelectableText(_result!.summary, style: const TextStyle(fontSize: 15, height: 1.47)),
+                SelectableText(_result!.summary,
+                    style: const TextStyle(fontSize: 15, height: 1.47)),
               ],
             ),
           ),
@@ -117,7 +158,8 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
     );
   }
 
-  Widget _segmented(List<String> values, List<String> labels, String selected, ValueChanged<String> onChanged) {
+  Widget _segmented(List<String> values, List<String> labels, String selected,
+      ValueChanged<String> onChanged) {
     return Row(
       children: List.generate(values.length, (i) {
         final isSelected = values[i] == selected;
@@ -130,10 +172,18 @@ class _SummarizeDemoState extends State<SummarizeDemo> {
               decoration: BoxDecoration(
                 color: isSelected ? const Color(0xFF007AFF) : Colors.white,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: isSelected ? const Color(0xFF007AFF) : const Color(0xFFE5E5EA)),
+                border: Border.all(
+                    color: isSelected
+                        ? const Color(0xFF007AFF)
+                        : const Color(0xFFE5E5EA)),
               ),
               alignment: Alignment.center,
-              child: Text(labels[i], style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: isSelected ? Colors.white : const Color(0xFF333333))),
+              child: Text(labels[i],
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color:
+                          isSelected ? Colors.white : const Color(0xFF333333))),
             ),
           ),
         );

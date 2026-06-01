@@ -251,7 +251,8 @@ void main() {
 
       final result = await plugin.rewrite(
         'Here it is',
-        options: const RewriteOptions(outputType: RewriteOutputType.professional),
+        options:
+            const RewriteOptions(outputType: RewriteOutputType.professional),
       );
       expect(result.rewrittenText, 'Please find attached.');
       expect(result.style, RewriteOutputType.professional);

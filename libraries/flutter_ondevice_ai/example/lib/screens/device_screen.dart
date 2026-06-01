@@ -15,26 +15,41 @@ class DeviceScreen extends StatelessWidget {
     return ListView(
       children: [
         _section('DEVICE', [
-          InfoRow(label: 'Platform', value: state.deviceInfo?.platform ?? 'Unknown'),
+          InfoRow(
+              label: 'Platform',
+              value: state.deviceInfo?.platform ?? 'Unknown'),
           const _Separator(),
-          InfoRow(label: 'OS Version', value: state.deviceInfo?.osVersion ?? 'Unknown'),
+          InfoRow(
+              label: 'OS Version',
+              value: state.deviceInfo?.osVersion ?? 'Unknown'),
         ]),
         _section('AI CAPABILITIES', [
           InfoRow(
             label: 'On-Device AI',
-            value: state.deviceInfo?.supportsOnDeviceAI == true ? 'Supported' : 'Not Supported',
-            valueColor: state.deviceInfo?.supportsOnDeviceAI == true ? const Color(0xFF34C759) : const Color(0xFFFF3B30),
+            value: state.deviceInfo?.supportsOnDeviceAI == true
+                ? 'Supported'
+                : 'Not Supported',
+            valueColor: state.deviceInfo?.supportsOnDeviceAI == true
+                ? const Color(0xFF34C759)
+                : const Color(0xFFFF3B30),
           ),
           const _Separator(),
-          InfoRow(label: 'Provider', value: state.deviceInfo?.provider ?? 'None'),
+          InfoRow(
+              label: 'Provider', value: state.deviceInfo?.provider ?? 'None'),
         ]),
         if (cap != null)
           _section('AVAILABLE FEATURES', [
             ..._featureRows(cap.features),
             const _Separator(),
-            const InfoRow(label: 'Describe Image', value: 'Coming Soon', valueColor: Color(0xFFFF9500)),
+            const InfoRow(
+                label: 'Describe Image',
+                value: 'Coming Soon',
+                valueColor: Color(0xFFFF9500)),
             const _Separator(),
-            const InfoRow(label: 'Generate Image', value: 'Coming Soon', valueColor: Color(0xFFFF9500)),
+            const InfoRow(
+                label: 'Generate Image',
+                value: 'Coming Soon',
+                valueColor: Color(0xFFFF9500)),
           ]),
         _section('SDK', [
           const InfoRow(label: 'Module', value: 'flutter_ondevice_ai'),
@@ -50,7 +65,8 @@ class DeviceScreen extends StatelessWidget {
           child: Text(
             'All AI processing happens on-device.\nYour data never leaves this device.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFF666666), height: 1.54),
+            style:
+                TextStyle(fontSize: 13, color: Color(0xFF666666), height: 1.54),
           ),
         ),
       ],
@@ -58,8 +74,24 @@ class DeviceScreen extends StatelessWidget {
   }
 
   List<Widget> _featureRows(Map<String, bool> features) {
-    const names = ['summarize', 'classify', 'extract', 'chat', 'translate', 'rewrite', 'proofread'];
-    const labels = ['Summarize', 'Classify', 'Extract', 'Chat', 'Translate', 'Rewrite', 'Proofread'];
+    const names = [
+      'summarize',
+      'classify',
+      'extract',
+      'chat',
+      'translate',
+      'rewrite',
+      'proofread'
+    ];
+    const labels = [
+      'Summarize',
+      'Classify',
+      'Extract',
+      'Chat',
+      'Translate',
+      'Rewrite',
+      'Proofread'
+    ];
     final widgets = <Widget>[];
     for (var i = 0; i < names.length; i++) {
       if (i > 0) widgets.add(const _Separator());
@@ -67,7 +99,8 @@ class DeviceScreen extends StatelessWidget {
       widgets.add(InfoRow(
         label: labels[i],
         value: available ? 'Yes' : 'No',
-        valueColor: available ? const Color(0xFF34C759) : const Color(0xFFFF3B30),
+        valueColor:
+            available ? const Color(0xFF34C759) : const Color(0xFFFF3B30),
       ));
     }
     return widgets;
@@ -81,7 +114,8 @@ class DeviceScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
           child: Text(
             title,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF666666), letterSpacing: 0.5),
+            style: const TextStyle(
+                fontSize: 13, color: Color(0xFF666666), letterSpacing: 0.5),
           ),
         ),
         Container(color: Colors.white, child: Column(children: children)),

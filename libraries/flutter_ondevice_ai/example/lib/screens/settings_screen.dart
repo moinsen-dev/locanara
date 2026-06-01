@@ -13,9 +13,8 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
-    final showIOSSetupGuide = isIOS &&
-        state.capability?.isSupported == true &&
-        !state.isModelReady;
+    final showIOSSetupGuide =
+        isIOS && state.capability?.isSupported == true && !state.isModelReady;
     final showWebSetupGuide = kIsWeb && !state.isModelReady;
 
     return ListView(
@@ -23,29 +22,64 @@ class SettingsScreen extends StatelessWidget {
         // Setup Guide (iOS only, when model not ready)
         if (showIOSSetupGuide)
           _section('SETUP GUIDE', [
-            const _SetupStep(number: '1', title: 'Open Settings', description: 'Go to Settings app on your device'),
+            const _SetupStep(
+                number: '1',
+                title: 'Open Settings',
+                description: 'Go to Settings app on your device'),
             const _Separator(),
-            const _SetupStep(number: '2', title: 'Apple Intelligence & Siri', description: 'Navigate to Apple Intelligence & Siri settings'),
+            const _SetupStep(
+                number: '2',
+                title: 'Apple Intelligence & Siri',
+                description: 'Navigate to Apple Intelligence & Siri settings'),
             const _Separator(),
-            const _SetupStep(number: '3', title: 'Enable Apple Intelligence', description: 'Turn on Apple Intelligence toggle'),
+            const _SetupStep(
+                number: '3',
+                title: 'Enable Apple Intelligence',
+                description: 'Turn on Apple Intelligence toggle'),
             const _Separator(),
-            const _SetupStep(number: '4', title: 'Wait for Setup', description: 'Models will be downloaded in the background'),
+            const _SetupStep(
+                number: '4',
+                title: 'Wait for Setup',
+                description: 'Models will be downloaded in the background'),
           ]),
         // Setup Guide (Web, when Chrome Built-in AI not ready)
         if (showWebSetupGuide)
           _section('CHROME SETUP GUIDE', [
-            const _SetupStep(number: '1', title: 'Use Chrome 138+', description: 'Download the latest version from chrome.com'),
+            const _SetupStep(
+                number: '1',
+                title: 'Use Chrome 138+',
+                description: 'Download the latest version from chrome.com'),
             const _Separator(),
-            const _SetupStep(number: '2', title: 'Enable Feature Flags', description: 'Open each URL below in Chrome and set to "Enabled"'),
-            const _ChromeFlagRow(flag: 'chrome://flags/#optimization-guide-on-device-model'),
-            const _ChromeFlagRow(flag: 'chrome://flags/#prompt-api-for-gemini-nano'),
-            const _ChromeFlagRow(flag: 'chrome://flags/#enable-experimental-web-platform-features'),
+            const _SetupStep(
+                number: '2',
+                title: 'Enable Feature Flags',
+                description:
+                    'Open each URL below in Chrome and set to "Enabled"'),
+            const _ChromeFlagRow(
+                flag: 'chrome://flags/#optimization-guide-on-device-model'),
+            const _ChromeFlagRow(
+                flag: 'chrome://flags/#prompt-api-for-gemini-nano'),
+            const _ChromeFlagRow(
+                flag:
+                    'chrome://flags/#enable-experimental-web-platform-features'),
             const _Separator(),
-            const _SetupStep(number: '3', title: 'Restart Chrome', description: 'Click "Relaunch" or close and reopen Chrome completely'),
+            const _SetupStep(
+                number: '3',
+                title: 'Restart Chrome',
+                description:
+                    'Click "Relaunch" or close and reopen Chrome completely'),
             const _Separator(),
-            const _SetupStep(number: '4', title: 'Verify Model Status', description: 'Go to chrome://on-device-internals → Model Status tab'),
+            const _SetupStep(
+                number: '4',
+                title: 'Verify Model Status',
+                description:
+                    'Go to chrome://on-device-internals → Model Status tab'),
             const _Separator(),
-            const _SetupStep(number: '5', title: 'System Requirements', description: '22GB+ free disk space. GPU with 4GB+ VRAM or CPU with 16GB+ RAM.'),
+            const _SetupStep(
+                number: '5',
+                title: 'System Requirements',
+                description:
+                    '22GB+ free disk space. GPU with 4GB+ VRAM or CPU with 16GB+ RAM.'),
           ]),
         if (isIOS) ...[
           _section('APPLE INTELLIGENCE', [
@@ -66,7 +100,8 @@ class SettingsScreen extends StatelessWidget {
               await state.initializeSDK();
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('SDK state has been refreshed.')),
+                  const SnackBar(
+                      content: Text('SDK state has been refreshed.')),
                 );
               }
             },
@@ -97,7 +132,8 @@ class SettingsScreen extends StatelessWidget {
           child: Text(
             'All AI processing happens on-device.\nYour data never leaves this device.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: Color(0xFF666666), height: 1.54),
+            style:
+                TextStyle(fontSize: 13, color: Color(0xFF666666), height: 1.54),
           ),
         ),
       ],
@@ -112,7 +148,8 @@ class SettingsScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
           child: Text(
             title,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF666666), letterSpacing: 0.5),
+            style: const TextStyle(
+                fontSize: 13, color: Color(0xFF666666), letterSpacing: 0.5),
           ),
         ),
         Container(color: Colors.white, child: Column(children: children)),
@@ -140,7 +177,11 @@ class _ActionRow extends StatelessWidget {
   final IconData trailing;
   final VoidCallback onTap;
 
-  const _ActionRow({required this.icon, required this.label, required this.trailing, required this.onTap});
+  const _ActionRow(
+      {required this.icon,
+      required this.label,
+      required this.trailing,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +216,8 @@ class _AboutRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: const TextStyle(fontSize: 17)),
-          Text(value, style: const TextStyle(fontSize: 17, color: Color(0xFF666666))),
+          Text(value,
+              style: const TextStyle(fontSize: 17, color: Color(0xFF666666))),
         ],
       ),
     );
@@ -199,7 +241,8 @@ class _SetupStep extends StatelessWidget {
   final String title;
   final String description;
 
-  const _SetupStep({required this.number, required this.title, required this.description});
+  const _SetupStep(
+      {required this.number, required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
@@ -211,18 +254,27 @@ class _SetupStep extends StatelessWidget {
           Container(
             width: 28,
             height: 28,
-            decoration: const BoxDecoration(color: Color(0xFF007AFF), shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+                color: Color(0xFF007AFF), shape: BoxShape.circle),
             alignment: Alignment.center,
-            child: Text(number, style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+            child: Text(number,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                Text(title,
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w500)),
                 const SizedBox(height: 2),
-                Text(description, style: const TextStyle(fontSize: 13, color: Color(0xFF666666))),
+                Text(description,
+                    style: const TextStyle(
+                        fontSize: 13, color: Color(0xFF666666))),
               ],
             ),
           ),
@@ -245,7 +297,9 @@ class _ChromeFlagRow extends StatelessWidget {
         onTap: () {
           Clipboard.setData(ClipboardData(text: flag));
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Copied: $flag'), duration: const Duration(seconds: 2)),
+            SnackBar(
+                content: Text('Copied: $flag'),
+                duration: const Duration(seconds: 2)),
           );
         },
         child: Container(
@@ -257,7 +311,11 @@ class _ChromeFlagRow extends StatelessWidget {
           child: Row(
             children: [
               Expanded(
-                child: Text(flag, style: const TextStyle(fontSize: 12, fontFamily: 'monospace', color: Color(0xFF007AFF))),
+                child: Text(flag,
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontFamily: 'monospace',
+                        color: Color(0xFF007AFF))),
               ),
               const Icon(Icons.copy, size: 14, color: Color(0xFF999999)),
             ],

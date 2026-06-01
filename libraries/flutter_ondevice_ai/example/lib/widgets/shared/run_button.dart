@@ -24,16 +24,21 @@ class RunButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: const Color(0xFF007AFF),
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          disabledBackgroundColor: const Color(0xFF007AFF).withValues(alpha: 0.6),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          disabledBackgroundColor:
+              const Color(0xFF007AFF).withValues(alpha: 0.6),
         ),
         child: loading
             ? const SizedBox(
                 height: 20,
                 width: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                child: CircularProgressIndicator(
+                    strokeWidth: 2, color: Colors.white),
               )
-            : Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+            : Text(label,
+                style:
+                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
       ),
     );
   }

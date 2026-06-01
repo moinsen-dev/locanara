@@ -124,14 +124,13 @@ class FlutterOndeviceAi {
     StreamSubscription? subscription;
     try {
       if (options?.onChunk != null) {
-        subscription = _chatStreamChannel
-            .receiveBroadcastStream()
-            .listen((event) {
-              final chunk = ChatStreamChunk.fromJson(
-                Map<String, dynamic>.from(event as Map),
-              );
-              options!.onChunk!(chunk);
-            });
+        subscription =
+            _chatStreamChannel.receiveBroadcastStream().listen((event) {
+          final chunk = ChatStreamChunk.fromJson(
+            Map<String, dynamic>.from(event as Map),
+          );
+          options!.onChunk!(chunk);
+        });
       }
 
       final args = <String, dynamic>{'message': message};
@@ -206,10 +205,9 @@ class FlutterOndeviceAi {
       final result = await _channel.invokeMethod<List>('getAvailableModels');
       return (result ?? [])
           .map(
-            (m) =>
-                DownloadableModelInfo.fromJson(
-                  Map<String, dynamic>.from(m as Map),
-                ),
+            (m) => DownloadableModelInfo.fromJson(
+              Map<String, dynamic>.from(m as Map),
+            ),
           )
           .toList();
     } on PlatformException catch (e) {
@@ -250,14 +248,13 @@ class FlutterOndeviceAi {
     StreamSubscription? subscription;
     try {
       if (onProgress != null) {
-        subscription = _downloadProgressChannel
-            .receiveBroadcastStream()
-            .listen((event) {
-              final progress = ModelDownloadProgress.fromJson(
-                Map<String, dynamic>.from(event as Map),
-              );
-              onProgress(progress);
-            });
+        subscription =
+            _downloadProgressChannel.receiveBroadcastStream().listen((event) {
+          final progress = ModelDownloadProgress.fromJson(
+            Map<String, dynamic>.from(event as Map),
+          );
+          onProgress(progress);
+        });
       }
 
       final result = await _channel.invokeMethod<bool>(
@@ -311,14 +308,13 @@ class FlutterOndeviceAi {
     StreamSubscription? subscription;
     try {
       if (onProgress != null) {
-        subscription = _downloadProgressChannel
-            .receiveBroadcastStream()
-            .listen((event) {
-              final progress = ModelDownloadProgress.fromJson(
-                Map<String, dynamic>.from(event as Map),
-              );
-              onProgress(progress);
-            });
+        subscription =
+            _downloadProgressChannel.receiveBroadcastStream().listen((event) {
+          final progress = ModelDownloadProgress.fromJson(
+            Map<String, dynamic>.from(event as Map),
+          );
+          onProgress(progress);
+        });
       }
 
       final result = await _channel.invokeMethod<bool>(

@@ -19,9 +19,12 @@ class AIModelRequiredBanner extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('AI Model Not Available', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                Text('AI Model Not Available',
+                    style:
+                        TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                 SizedBox(height: 2),
-                Text('This feature requires on-device AI support', style: TextStyle(fontSize: 13, color: Color(0xFF666666))),
+                Text('This feature requires on-device AI support',
+                    style: TextStyle(fontSize: 13, color: Color(0xFF666666))),
               ],
             ),
           ),

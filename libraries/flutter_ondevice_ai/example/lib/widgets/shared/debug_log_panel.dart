@@ -53,12 +53,18 @@ class _DebugLogPanelState extends State<DebugLogPanel> {
                   const Expanded(
                     child: Text(
                       'Debug Log',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF8E8E93)),
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF8E8E93)),
                     ),
                   ),
                   Text(
                     '${log.timing}ms',
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF30D158)),
+                    style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF30D158)),
                   ),
                   const SizedBox(width: 4),
                   Icon(
@@ -77,7 +83,12 @@ class _DebugLogPanelState extends State<DebugLogPanel> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _label('API'),
-                  Text(log.api, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF0A84FF), fontFamily: 'monospace')),
+                  Text(log.api,
+                      style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0A84FF),
+                          fontFamily: 'monospace')),
                   _label('Request'),
                   _codeBlock(log.request),
                   _label('Response'),
@@ -95,7 +106,11 @@ class _DebugLogPanelState extends State<DebugLogPanel> {
       padding: const EdgeInsets.only(top: 8, bottom: 4),
       child: Text(
         text.toUpperCase(),
-        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: Color(0xFF636366), letterSpacing: 0.5),
+        style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: Color(0xFF636366),
+            letterSpacing: 0.5),
       ),
     );
   }
@@ -108,7 +123,11 @@ class _DebugLogPanelState extends State<DebugLogPanel> {
         scrollDirection: Axis.horizontal,
         child: SelectableText(
           text,
-          style: const TextStyle(fontSize: 12, color: Color(0xFFE5E5EA), fontFamily: 'monospace', height: 1.5),
+          style: const TextStyle(
+              fontSize: 12,
+              color: Color(0xFFE5E5EA),
+              fontFamily: 'monospace',
+              height: 1.5),
         ),
       ),
     );

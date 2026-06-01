@@ -21,7 +21,8 @@ class AIStatusBanner extends StatelessWidget {
     final state = context.watch<AppState>();
 
     // Loading state
-    if (state.sdkState == SDKState.initializing || state.sdkState == SDKState.notInitialized) {
+    if (state.sdkState == SDKState.initializing ||
+        state.sdkState == SDKState.notInitialized) {
       final isIOS = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
       final checkingText = kIsWeb
           ? 'Checking Chrome Built-in AI...'
@@ -31,7 +32,8 @@ class AIStatusBanner extends StatelessWidget {
 
       return _BannerContainer(
         color: const Color(0xFFE3F2FD),
-        icon: const Icon(Icons.hourglass_empty, size: 20, color: Color(0xFF007AFF)),
+        icon: const Icon(Icons.hourglass_empty,
+            size: 20, color: Color(0xFF007AFF)),
         title: checkingText,
         subtitle: 'Please wait while checking device capabilities',
       );
@@ -50,10 +52,12 @@ class AIStatusBanner extends StatelessWidget {
         onTap: () => _showModelSheet(context),
         child: _BannerContainer(
           color: const Color(0xFFE3F2FD),
-          icon: const Icon(Icons.auto_awesome, size: 20, color: Color(0xFF007AFF)),
+          icon: const Icon(Icons.auto_awesome,
+              size: 20, color: Color(0xFF007AFF)),
           title: '$engineLabel Active',
           subtitle: 'Tap to manage models',
-          trailing: const Icon(Icons.chevron_right, size: 20, color: Color(0xFFC7C7CC)),
+          trailing: const Icon(Icons.chevron_right,
+              size: 20, color: Color(0xFFC7C7CC)),
         ),
       );
     }
@@ -69,18 +73,27 @@ class AIStatusBanner extends StatelessWidget {
     }
 
     // iOS: Apple Intelligence required but not ready
-    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS && state.capability?.isSupported == true) {
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.iOS &&
+        state.capability?.isSupported == true) {
       return _BannerContainer(
         color: const Color(0xFFFFF3E0),
-        icon: const Icon(Icons.auto_awesome_outlined, size: 20, color: Color(0xFFFF9500)),
+        icon: const Icon(Icons.auto_awesome_outlined,
+            size: 20, color: Color(0xFFFF9500)),
         title: 'Apple Intelligence Required',
         subtitle: 'Enable Apple Intelligence in Settings',
         trailing: GestureDetector(
           onTap: () => _openSettings(),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(color: const Color(0xFFFF9500), borderRadius: BorderRadius.circular(8)),
-            child: const Text('Enable', style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600)),
+            decoration: BoxDecoration(
+                color: const Color(0xFFFF9500),
+                borderRadius: BorderRadius.circular(8)),
+            child: const Text('Enable',
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600)),
           ),
         ),
       );
@@ -90,7 +103,8 @@ class AIStatusBanner extends StatelessWidget {
     if (state.capability?.isSupported == true) {
       return _BannerContainer(
         color: const Color(0xFFFFF3E0),
-        icon: const Icon(Icons.auto_awesome_outlined, size: 20, color: Color(0xFFFF9500)),
+        icon: const Icon(Icons.auto_awesome_outlined,
+            size: 20, color: Color(0xFFFF9500)),
         title: 'AI Model Not Ready',
         subtitle: 'Enable on-device AI in system settings',
       );
@@ -123,7 +137,8 @@ class AIStatusBanner extends StatelessWidget {
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: const Color(0xFFF2F2F7),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (_) => ChangeNotifierProvider.value(
         value: context.read<AppState>(),
         child: const SizedBox(
@@ -167,9 +182,13 @@ class _BannerContainer extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                Text(title,
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
-                Text(subtitle, style: const TextStyle(fontSize: 13, color: Color(0xFF666666))),
+                Text(subtitle,
+                    style: const TextStyle(
+                        fontSize: 13, color: Color(0xFF666666))),
               ],
             ),
           ),

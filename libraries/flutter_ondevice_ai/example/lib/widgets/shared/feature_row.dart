@@ -32,13 +32,17 @@ class FeatureRow extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: feature.isAvailable ? const Color(0xFFF2F2F7) : const Color(0xFFE5E5EA),
+              color: feature.isAvailable
+                  ? const Color(0xFFF2F2F7)
+                  : const Color(0xFFE5E5EA),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
               _iconDataFor(feature.icon),
               size: 24,
-              color: feature.isAvailable ? const Color(0xFF007AFF) : const Color(0xFF999999),
+              color: feature.isAvailable
+                  ? const Color(0xFF007AFF)
+                  : const Color(0xFF999999),
             ),
           ),
           const SizedBox(width: 12),
@@ -51,7 +55,9 @@ class FeatureRow extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: feature.isAvailable ? Colors.black : const Color(0xFF999999),
+                    color: feature.isAvailable
+                        ? Colors.black
+                        : const Color(0xFF999999),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -59,7 +65,8 @@ class FeatureRow extends StatelessWidget {
                   feature.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 13, color: Color(0xFF666666), height: 1.38),
+                  style: const TextStyle(
+                      fontSize: 13, color: Color(0xFF666666), height: 1.38),
                 ),
               ],
             ),
@@ -74,7 +81,10 @@ class FeatureRow extends StatelessWidget {
               ),
               child: const Text(
                 'Coming Soon',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white),
+                style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white),
               ),
             )
           else if (!feature.isAvailable)

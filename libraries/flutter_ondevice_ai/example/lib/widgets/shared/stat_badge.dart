@@ -20,12 +20,14 @@ class StatBadge extends StatelessWidget {
         children: [
           Text(
             label.toUpperCase(),
-            style: const TextStyle(fontSize: 11, color: Color(0xFF666666), letterSpacing: 0.5),
+            style: const TextStyle(
+                fontSize: 11, color: Color(0xFF666666), letterSpacing: 0.5),
           ),
           const SizedBox(height: 2),
           Text(
             value,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.black),
+            style: const TextStyle(
+                fontSize: 14, fontWeight: FontWeight.w600, color: Colors.black),
           ),
         ],
       ),

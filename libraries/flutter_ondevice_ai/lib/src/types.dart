@@ -363,9 +363,9 @@ class ChatMessage {
   const ChatMessage({required this.role, required this.content});
 
   Map<String, dynamic> toJson() => {
-    'role': role.toJson(),
-    'content': content,
-  };
+        'role': role.toJson(),
+        'content': content,
+      };
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
     return ChatMessage(
@@ -504,21 +504,18 @@ class ClassifyResult {
 
   factory ClassifyResult.fromJson(Map<String, dynamic> json) {
     final classificationsRaw = json['classifications'] as List<dynamic>? ?? [];
-    final classifications =
-        classificationsRaw
-            .map(
-              (c) =>
-                  Classification.fromJson(Map<String, dynamic>.from(c as Map)),
-            )
-            .toList();
+    final classifications = classificationsRaw
+        .map(
+          (c) => Classification.fromJson(Map<String, dynamic>.from(c as Map)),
+        )
+        .toList();
 
     final topRaw = json['topClassification'] as Map?;
-    final topClassification =
-        topRaw != null
-            ? Classification.fromJson(Map<String, dynamic>.from(topRaw))
-            : (classifications.isNotEmpty
-                ? classifications.first
-                : const Classification(label: '', score: 0.0));
+    final topClassification = topRaw != null
+        ? Classification.fromJson(Map<String, dynamic>.from(topRaw))
+        : (classifications.isNotEmpty
+            ? classifications.first
+            : const Classification(label: '', score: 0.0));
 
     return ClassifyResult(
       classifications: classifications,
@@ -581,20 +578,18 @@ class ExtractResult {
 
   factory ExtractResult.fromJson(Map<String, dynamic> json) {
     final entitiesRaw = json['entities'] as List<dynamic>? ?? [];
-    final entities =
-        entitiesRaw
-            .map(
-              (e) => Entity.fromJson(Map<String, dynamic>.from(e as Map)),
-            )
-            .toList();
+    final entities = entitiesRaw
+        .map(
+          (e) => Entity.fromJson(Map<String, dynamic>.from(e as Map)),
+        )
+        .toList();
 
     final kvRaw = json['keyValuePairs'] as List<dynamic>?;
-    final keyValuePairs =
-        kvRaw
-            ?.map(
-              (p) => KeyValuePair.fromJson(Map<String, dynamic>.from(p as Map)),
-            )
-            .toList();
+    final keyValuePairs = kvRaw
+        ?.map(
+          (p) => KeyValuePair.fromJson(Map<String, dynamic>.from(p as Map)),
+        )
+        .toList();
 
     return ExtractResult(entities: entities, keyValuePairs: keyValuePairs);
   }
@@ -618,10 +613,9 @@ class ChatResult {
       message: json['message'] as String? ?? '',
       conversationId: json['conversationId'] as String?,
       canContinue: json['canContinue'] as bool? ?? false,
-      suggestedPrompts:
-          (json['suggestedPrompts'] as List<dynamic>?)
-              ?.map((s) => s.toString())
-              .toList(),
+      suggestedPrompts: (json['suggestedPrompts'] as List<dynamic>?)
+          ?.map((s) => s.toString())
+          .toList(),
     );
   }
 }
@@ -688,14 +682,12 @@ class RewriteResult {
   factory RewriteResult.fromJson(Map<String, dynamic> json) {
     return RewriteResult(
       rewrittenText: json['rewrittenText'] as String? ?? '',
-      style:
-          json['style'] != null
-              ? RewriteOutputType.fromJson(json['style'] as String)
-              : null,
-      alternatives:
-          (json['alternatives'] as List<dynamic>?)
-              ?.map((s) => s.toString())
-              .toList(),
+      style: json['style'] != null
+          ? RewriteOutputType.fromJson(json['style'] as String)
+          : null,
+      alternatives: (json['alternatives'] as List<dynamic>?)
+          ?.map((s) => s.toString())
+          .toList(),
       confidence: (json['confidence'] as num?)?.toDouble(),
     );
   }
@@ -743,14 +735,13 @@ class ProofreadResult {
 
   factory ProofreadResult.fromJson(Map<String, dynamic> json) {
     final correctionsRaw = json['corrections'] as List<dynamic>? ?? [];
-    final corrections =
-        correctionsRaw
-            .map(
-              (c) => ProofreadCorrection.fromJson(
-                Map<String, dynamic>.from(c as Map),
-              ),
-            )
-            .toList();
+    final corrections = correctionsRaw
+        .map(
+          (c) => ProofreadCorrection.fromJson(
+            Map<String, dynamic>.from(c as Map),
+          ),
+        )
+        .toList();
 
     return ProofreadResult(
       correctedText: json['correctedText'] as String? ?? '',

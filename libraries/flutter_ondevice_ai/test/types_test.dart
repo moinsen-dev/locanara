@@ -9,12 +9,14 @@ void main() {
     });
 
     test('fromJson parses correctly', () {
-      expect(SummarizeInputType.fromJson('ARTICLE'), SummarizeInputType.article);
+      expect(
+          SummarizeInputType.fromJson('ARTICLE'), SummarizeInputType.article);
       expect(
         SummarizeInputType.fromJson('CONVERSATION'),
         SummarizeInputType.conversation,
       );
-      expect(SummarizeInputType.fromJson('UNKNOWN'), SummarizeInputType.article);
+      expect(
+          SummarizeInputType.fromJson('UNKNOWN'), SummarizeInputType.article);
     });
   });
 
