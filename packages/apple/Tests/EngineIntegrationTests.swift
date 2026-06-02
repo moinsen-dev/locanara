@@ -192,7 +192,7 @@ final class EngineIntegrationTests: XCTestCase {
 
     func testDownloadableModelInfoCreation() {
         let model = DownloadableModelInfo(
-            modelId: "gemma-3-4b-it-q4",
+            modelId: "gemma-4-e2b-it-q4",
             name: "Gemma 3 4B IT Q4",
             version: "1.0.0",
             sizeMB: 2500,
@@ -204,7 +204,7 @@ final class EngineIntegrationTests: XCTestCase {
             supportedFeatures: [.summarize, .chat, .translate],
             promptFormat: .gemma
         )
-        XCTAssertEqual(model.modelId, "gemma-3-4b-it-q4")
+        XCTAssertEqual(model.modelId, "gemma-4-e2b-it-q4")
         XCTAssertEqual(model.sizeMB, 2500)
         XCTAssertEqual(model.quantization, .int4)
         XCTAssertEqual(model.promptFormat, .gemma)
@@ -214,7 +214,7 @@ final class EngineIntegrationTests: XCTestCase {
 
     func testDownloadableModelInfoMultimodal() {
         let model = DownloadableModelInfo(
-            modelId: "gemma-3-4b-it-q4-vision",
+            modelId: "gemma-4-e2b-it-q4",
             name: "Gemma 3 4B Vision",
             version: "1.0.0",
             sizeMB: 3000,
@@ -367,13 +367,13 @@ final class EngineIntegrationTests: XCTestCase {
             chipset: "Apple M1",
             iosVersion: "18.0",
             supportsFoundationModels: false,
-            recommendedModel: "gemma-3-4b-it-q4"
+            recommendedModel: "gemma-4-e2b-it-q4"
         )
         XCTAssertTrue(capability.hasNeuralEngine)
         XCTAssertEqual(capability.totalMemoryMB, 8192)
         XCTAssertEqual(capability.chipset, "Apple M1")
         XCTAssertFalse(capability.supportsFoundationModels)
-        XCTAssertEqual(capability.recommendedModel, "gemma-3-4b-it-q4")
+        XCTAssertEqual(capability.recommendedModel, "gemma-4-e2b-it-q4")
     }
 
     // MARK: - DeviceCapabilityDetector Tests
@@ -754,7 +754,7 @@ final class ModelRegistryTests: XCTestCase {
     }
 
     func testDefaultModelId() {
-        XCTAssertEqual(ModelRegistry.defaultModelId, "gemma-3-4b-it-q4")
+        XCTAssertEqual(ModelRegistry.defaultModelId, "gemma-4-e2b-it-q4")
     }
 
     func testDefaultModel() {

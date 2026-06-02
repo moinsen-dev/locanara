@@ -36,7 +36,7 @@ public final class ModelRegistry: Sendable {
     // MARK: - Constants
 
     /// The single supported model ID for Locanara
-    public static let defaultModelId = "gemma-3-4b-it-q4"
+    public static let defaultModelId = "gemma-4-e2b-it-q4"
 
     // MARK: - Registered Models
 
@@ -112,20 +112,20 @@ public final class ModelRegistry: Sendable {
             // Multimodal support with 128K context - ideal balance of capability and size
 
             DownloadableModelInfo(
-                modelId: "gemma-3-4b-it-q4",
+                modelId: "gemma-4-e2b-it-q4",
                 name: "Gemma 3 4B",
                 version: "3.0",
                 sizeMB: 2490,
                 quantization: .int4,
                 contextLength: 131072,
                 // swiftlint:disable:next line_length
-                downloadURL: URL(string: "https://huggingface.co/bartowski/google_gemma-3-4b-it-GGUF/resolve/main/google_gemma-3-4b-it-Q4_K_M.gguf")!,
+                downloadURL: URL(string: "https://huggingface.co/bartowski/google_gemma-4-e2b-it-GGUF/resolve/main/google_gemma-4-e2b-it-Q4_K_M.gguf")!,
                 checksum: "sha256:auto",
                 minMemoryMB: 6000,
                 supportedFeatures: FeatureType.allCases,
                 promptFormat: .gemma,
                 // swiftlint:disable:next line_length
-                mmprojURL: URL(string: "https://huggingface.co/bartowski/google_gemma-3-4b-it-GGUF/resolve/main/mmproj-google_gemma-3-4b-it-f16.gguf"),
+                mmprojURL: URL(string: "https://huggingface.co/bartowski/google_gemma-4-e2b-it-GGUF/resolve/main/mmproj-google_gemma-4-e2b-it-f16.gguf"),
                 mmprojSizeMB: 851
             )
 

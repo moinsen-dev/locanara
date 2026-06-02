@@ -447,10 +447,10 @@ public final class DeviceCapabilityDetector: Sendable {
     private func recommendModel(totalMemoryMB: Int, hasNeuralEngine: Bool) -> String? {
         guard hasNeuralEngine else { return nil }
 
-        // Locanara uses a single model: Gemma-2-2B-it
-        // Requires 4GB+ RAM (iPhone 13 mini and newer)
+        // Locanara uses Gemma 4 E2B (2.3B effective params, Apache 2.0)
+        // Supports text + image + audio, 128K context window
         if totalMemoryMB >= 4000 {
-            return "gemma-2-2b-it-q4"
+            return "gemma-4-e2b-it-q4"
         }
 
         return nil
